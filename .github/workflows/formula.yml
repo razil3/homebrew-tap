@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: formula-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -21,13 +25,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: Homebrew/actions/setup-homebrew@master
-      - name: Add local tap
-        run: |
-          brew tap razil3/tap "$GITHUB_WORKSPACE"
-          if brew commands | grep -qx trust; then
-            brew trust --formula razil3/tap/yamusiq
-          fi
+      # setup-homebrew registers and trusts this tap at the workflow commit.
+      - uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660
       - name: Check formula
         run: |
           brew style razil3/tap/yamusiq
