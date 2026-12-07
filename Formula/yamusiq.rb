@@ -2,7 +2,6 @@ class Yamusiq < Formula
   desc "Keyboard-first Yandex Music player for the terminal"
   homepage "https://github.com/razil3/yamusiq"
   url "https://static.crates.io/crates/yamusiq/yamusiq-1.4.0.crate"
-  version "1.4.0"
   sha256 "db69fad5d6136e1d48cec6d0c2fbac5431af40bc232683edebf503d62aa1bac7"
   license "MIT"
 
