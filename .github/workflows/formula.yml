@@ -23,7 +23,11 @@ jobs:
           persist-credentials: false
       - uses: Homebrew/actions/setup-homebrew@master
       - name: Add local tap
-        run: brew tap razil3/tap "$GITHUB_WORKSPACE"
+        run: |
+          brew tap razil3/tap "$GITHUB_WORKSPACE"
+          if brew commands | grep -qx trust; then
+            brew trust --formula razil3/tap/yamusiq
+          fi
       - name: Check formula
         run: |
           brew style razil3/tap/yamusiq
