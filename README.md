@@ -23,6 +23,10 @@ brew upgrade razil3/tap/yamusiq
 brew uninstall yamusiq
 ```
 
+## Если раньше устанавливали другим способом
+
+Проверьте `command -v yamusiq`: старая команда в `~/.local/bin` может оказаться выше Homebrew в `PATH`. Homebrew-бинарник можно запустить явно: `"$(brew --prefix)/bin/yamusiq"`. Старые установки автоматически не удаляются.
+
 ## Проверка формулы
 
 ```sh
